@@ -1,0 +1,10 @@
+# type : 한글 제목
+#
+# 본문은 한 줄을 띄운 뒤 작성한다.
+# 각 행은 72자 이내로 유지한다.
+# 무엇을, 왜 변경했는지 설명한다.
+#
+# 허용 타입:
+# feat, fix, docs, style, design, refactor, perf, test,
+# chore, ci, release, rename, remove
+

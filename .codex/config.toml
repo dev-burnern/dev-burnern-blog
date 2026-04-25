@@ -1,0 +1,48 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+# Project-local Codex baseline for the Obsidian + Next.js technical blog.
+# This is adapted from affaan-m/everything-claude-code, but kept intentionally lean.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+persistent_instructions = """
+Follow the root AGENTS.md. Speak to the user in Korean.
+Prefer the project-local .codex rules and selected .agents skills when they apply.
+"""
+
+[features]
+multi_agent = true
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[agents.explorer]
+description = "Read-only codebase explorer for gathering evidence before changes."
+config_file = "agents/explorer.toml"
+
+[agents.reviewer]
+description = "Reviewer focused on correctness, security, accessibility, and missing tests."
+config_file = "agents/reviewer.toml"
+
+[agents.docs_researcher]
+description = "Documentation specialist for checking framework APIs, release notes, and package behavior."
+config_file = "agents/docs-researcher.toml"
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp@latest"]
+startup_timeout_sec = 30
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--extension"]
+startup_timeout_sec = 30
+
+# Optional GitHub MCP. Enable after setting a GitHub token in the launch environment.
+# [mcp_servers.github]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-github"]
+# startup_timeout_sec = 30
